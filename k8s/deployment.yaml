@@ -1,20 +1,19 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: nodejs-deployment
+  name: node-app
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
-      app: nodejs-app
+      app: node-app
   template:
     metadata:
       labels:
-        app: nodejs-app
+        app: node-app
     spec:
       containers:
-      - name: nodejs-container
-        image: node-hello-app:latest
-        imagePullPolicy: Never
+      - name: node-app
+        image: gauthamalva/nodedocker:latest
         ports:
         - containerPort: 3000
